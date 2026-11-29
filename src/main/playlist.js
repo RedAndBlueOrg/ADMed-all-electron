@@ -23,6 +23,11 @@ function sendDownloadProgress(payload) {
 // 사이클을 넘어 살아남아 ① 같은 패키지 중복 다운로드를 막고 ② 스피너 표시(active) 판정에 쓰인다.
 const hlsZipInProgress = new Set();
 
+// 받고 있는 일반 파일(destPath) 집합 — 사이클을 넘어 살아남는다.
+// 시나리오에 같은 템플릿을 여러 칸 넣으면 같은 파일이 한 목록에 여러 번 오고, 큰 영상은 한 사이클 안에 다 못 받는다.
+// 이미 받는 중인 경로를 또 받으면 같은 .part 에 두 번 쓰고 늦게 끝난 쪽 rename 이 실패한다.
+const fileDownloadsInProgress = new Set();
+
 // HLS-ZIP 패키지 다운로드 + 추출 (진행률/오버레이 보고는 호출자 책임). 첫 다운로드 실패 시 throw.
 // preparePlaylist 의 콜드 스타트(await)와 운영 중(background) 양쪽이 공유한다.
 async function doHlsZipDownloadExtract(item, { safeBase, destDir, zipPath, m3u8Direct }) {
@@ -196,7 +201,8 @@ async function preparePlaylist({ allowBackground = false } = {}) {
       return !fs.existsSync(path.join(cacheRoot, `${base}${ext || extFallback}`));
     } catch { return true; }
   });
-  downloadTotal = needsDownload.length;
+  // 같은 파일이 여러 칸이어도 받기는 한 번이다
+  downloadTotal = new Set(needsDownload.map((item) => item.url)).size;
   downloadFinished = 0;
   notifyDownload();
 
@@ -351,6 +357,10 @@ async function preparePlaylist({ allowBackground = false } = {}) {
       streamUrl: item.url,
     });
 
+    // 같은 파일을 이미 받는 중(앞 칸 또는 이전 사이클) — 이 칸은 원격 주소로 재생하고 다시 받지 않는다
+    if (fileDownloadsInProgress.has(destPath)) continue;
+    fileDownloadsInProgress.add(destPath);
+
     const downloadTitle = getItemDisplayName(item);
     currentDownloadTitle = downloadTitle;
     const endActive = beginActiveDownload({ currentTitle: downloadTitle });
@@ -364,6 +374,7 @@ async function preparePlaylist({ allowBackground = false } = {}) {
         markSyncDone({ currentTitle: downloadTitle });
       })
       .finally(() => {
+        fileDownloadsInProgress.delete(destPath);
         endActive();
       });
 
