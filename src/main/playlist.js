@@ -107,8 +107,8 @@ async function preparePlaylist({ allowBackground = false } = {}) {
 
   const notifyDownload = (overrides = {}) => {
     // 이 prepare 호출의 동기 다운로드(downloadActive) 또는 사이클을 넘어 살아있는
-    // 백그라운드 HLS-ZIP(hlsZipInProgress) 중 하나라도 있으면 active → 스피너 유지.
-    const active = downloadActive > 0 || hlsZipInProgress.size > 0;
+    // 백그라운드 HLS-ZIP(hlsZipInProgress)·일반 파일(fileDownloadsInProgress) 중 하나라도 있으면 active → 스피너 유지.
+    const active = downloadActive > 0 || hlsZipInProgress.size > 0 || fileDownloadsInProgress.size > 0;
     sendDownloadProgress({
       total: downloadTotal,
       finished: Math.min(downloadFinished, downloadTotal),
@@ -359,11 +359,11 @@ async function preparePlaylist({ allowBackground = false } = {}) {
 
     // 같은 파일을 이미 받는 중(앞 칸 또는 이전 사이클) — 이 칸은 원격 주소로 재생하고 다시 받지 않는다
     if (fileDownloadsInProgress.has(destPath)) continue;
-    fileDownloadsInProgress.add(destPath);
 
     const downloadTitle = getItemDisplayName(item);
     currentDownloadTitle = downloadTitle;
     const endActive = beginActiveDownload({ currentTitle: downloadTitle });
+    fileDownloadsInProgress.add(destPath); // finally 에서 빠진다 — downloadFile 은 async 라 동기 throw 없음
 
     const dl = downloadFile(item.url, destPath)
       .then(() => {
