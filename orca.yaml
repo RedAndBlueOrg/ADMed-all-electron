@@ -1,0 +1,4 @@
+scripts:
+  setup: |
+    npm ci
+    node -e "require('electron')"
