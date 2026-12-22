@@ -208,4 +208,4 @@
 
 ## 2026-12-22 개발 지시 문서 정리
 - 변경: `AGENTS.md` 를 새로 쓰고 `CLAUDE.md` 는 불러오는 한 줄로 바꿈. 에이전트 9개·스킬 3개·`docs/workflow`·Stop 알림 훅 2개를 빼고, 거기에만 있던 점검 항목은 `docs/development/` 로 옮김
-- 영향 범위: 문서와 `.claude/`. 앱 코드·CI·빌드 설정 변경 없음
+- 영향 범위: 문서와 `.claude/`, `package.json` 의 `build.files` 에 `!AGENTS.md` 한 줄(설치본에서 제외)과 그 시험. 앱 코드·CI 변경 없음

@@ -15,7 +15,7 @@
 
 - [ ] [code-review-checklist.md](code-review-checklist.md) 의 회귀·보안·누수·비밀값 항목
 - [ ] IPC 채널을 바꿨으면 main 등록부 ↔ `preload.js` 브리지 ↔ 렌더러 호출처가 같이 바뀌고 `docs/architecture/ipc-contracts.md` 도 갱신됐는지
-- [ ] Electron 보안 설정(`webPreferences`, CSP, `app.commandLine`)이 약해지지 않았는지. 바꿨다면 오너가 승인했는지
+- [ ] Electron 보안 설정(`webPreferences`, CSP, `app.commandLine`)이 약해지지 않았는지, 자동 업데이트의 확인·설치 시점을 바꾸지 않았는지. 바꿨다면 오너가 승인했는지
 - [ ] 비밀값·서버 주소를 코드에 적지 않았고 `.env` 가 커밋되지 않았는지
 - [ ] 이미 있는 유틸(`download.js` / `cache-server.js` / `dom.js`)을 다시 만들지 않았는지
 - [ ] 주석이 코드와 맞는지
