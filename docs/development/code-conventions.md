@@ -23,6 +23,7 @@
 - DOM 참조는 `dom.js` 의 export 상수 통해 (모듈 스크립트는 deferred 라 DOM ready).
 - 타이머/리스너/HLS 인스턴스/WebSocket 정리 필수 — 재로딩 시 중복 등록 안 되게 (`resetMedia()` / `destroyHls()` / `clearXxxTimer()` 패턴). 4시간+ 무인 운영 누수 방지.
 - `index.html` 의 UI 크기는 `--ui-scale` CSS 변수(1280×720 기준) — `clamp(min, calc(x * var(--ui-scale)), max)` 패턴.
+- 화면은 몇 미터 떨어져 보는 벽면 디스플레이 기준이다. 글자는 크게, 대비는 높게 하고, 로딩·에러 안내는 옆에 사람이 없어도 뜻이 통하게 쓴다.
 
 ## preload (`preload.js`)
 - `contextBridge.exposeInMainWorld` 로 **최소 API** 만 노출. 새 IPC 채널 추가 시 여기 브리지 메서드도 같은 작업 단위에서 추가.

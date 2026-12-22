@@ -23,8 +23,7 @@
 ```
 
 ## 갱신 규칙
-- tester / verifier / architect 서브에이전트가 "impact-map 갱신 후보" 발견 시 메인에 보고 (핸드오프 페이로드 `[갱신된 영속 자산]`)
-- 메인이 사용자 승인 후 추가
+- 작업하거나 리뷰하다 이런 의존을 찾으면 같은 PR 에서 추가
 - 자동 grep 이 강해져 잡을 수 있게 되면 해당 항목 삭제
 
 ---
@@ -65,7 +64,7 @@
 
 - **연결**: `index.html` `<script src="./node_modules/hls.js/dist/hls.min.js">` ↔ `package.json` `dependencies["hls.js"]` ↔ `package.json` `build.files` 글롭 + `asar: true`
 - **이유**: 셋 중 하나만 어긋나도(의존성 제거·버전 변경, `files` 에서 node_modules 배제, vendor 로 이전) `window.Hls` 가 undefined 가 되고, Chromium 은 네이티브 HLS 를 지원하지 않아 **HLS 콘텐츠가 통째로 재생 불가**가 된다. 게다가 **로컬 `npm start` 로는 절대 안 잡힌다** — dev 모드는 node_modules 를 그대로 읽으므로 항상 성공하고, 실패는 패키징 산출물에서만 드러난다. 2.1.13 이전엔 unpkg CDN 이라 오프라인 부팅에서 같은 증상이 났다(incident-log 2026-09-16).
-- **변경 시 검사**: 위 3곳 중 하나라도 건드리면 **배포 전 `npm run dist:local` → `npx asar list release/win-unpacked/resources/app.asar | grep hls.min.js`** 로 번들 포함을 확인할 것. `files` 에 용량 트림 글롭을 추가할 때도 `hls.min.js` 가 살아남았는지 같은 방법으로 확인.
+- **변경 시 검사**: 위 3곳 중 하나라도 건드리면 **배포 전 `npm run dist:local` → `npx asar list dist/win-unpacked/resources/app.asar | grep hls.min.js`** 로 번들 포함을 확인할 것. `files` 에 용량 트림 글롭을 추가할 때도 `hls.min.js` 가 살아남았는지 같은 방법으로 확인.
 
 ## 시나리오 저장 파일 ↔ 매핑 ↔ 캐시 파일명
 - **연결**: `src/main/scenario-api.js` `saveScenarioCache`/`loadScenarioCache` (`userData/scenario-cache.json`, **원본 응답**을 저장) ↔ 같은 파일 `mapScenarioData()` ↔ `src/main/playlist.js` 의 캐시 파일명 규칙(`safeBase` + 확장자)

@@ -47,7 +47,7 @@
 `contextBridge.exposeInMainWorld` 로 4개 브리지: `mediaAPI`, `appInfo`, `weatherConfig`, `clinicWS`. 상세 → [ipc-contracts.md](ipc-contracts.md).
 
 ## 로컬 파일 / 캐시 경로 (Windows 기준)
-- `%APPDATA%/ADMed/device_config.ini` — `device_serial` (`config.loadConfigIni`/`saveConfigIni`)
-- `%APPDATA%/ADMed/window-state.ini` — 창 크기/위치/전체화면/항상위 (DPI px 값 포함)
-- `%APPDATA%/ADMed/admed-cache/` — 다운로드 자산, HLS ZIP 해제본, 로컬 캐시 HTTP 서빙 루트 (`.part` 임시 파일 제외하고 keepPaths 외 정리). ※ README.md 본문엔 `%TEMP%/admed-cache` 로 적혀 있으나 코드는 `app.getPath('userData')` (= `%APPDATA%/ADMed`) 하위 사용 — 코드 기준.
+- `%APPDATA%/ADMed All/device_config.ini` — `device_serial` (`config.loadConfigIni`/`saveConfigIni`)
+- `%APPDATA%/ADMed All/window-state.ini` — 창 크기/위치/전체화면/항상위 (DPI px 값 포함)
+- `%APPDATA%/ADMed All/admed-cache/` — 다운로드 자산, HLS ZIP 해제본, 로컬 캐시 HTTP 서빙 루트 (`.part` 임시 파일 제외하고 keepPaths 외 정리).
 - `images/icon.ico`, `modalAudio.wav` — 앱 리소스 (패키지 시 `extraResources` 로 `process.resourcesPath` 에도 복사)

@@ -83,6 +83,6 @@ src/renderer/              Renderer Process 모듈 (ES Modules)
 
 저장소·네트워크
 ---------------
-- 로컬 저장: `%APPDATA%/ADMed/device_config.ini`, `%APPDATA%/ADMed/window-state.ini`, `%TEMP%/admed-cache/`.
+- 로컬 저장: `%APPDATA%/ADMed All/device_config.ini`, `%APPDATA%/ADMed All/window-state.ini`, `%APPDATA%/ADMed All/admed-cache/`.
 - 네트워크: 시나리오 API, 템플릿 파일 CDN, 공지 API, 클리닉 REST/WS, 기상청 초단기예보, IP 위치(`https://ipapi.co/json/`).
 - 배포/업데이트: GitHub Releases(`RedAndBlueOrg/ADMed-all-electron`)를 기본 소스로 사용하며, 토큰 제공 시 비공개 릴리스도 지원.

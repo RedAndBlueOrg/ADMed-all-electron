@@ -70,4 +70,4 @@ npm run dist:local       # Windows NSIS 설치 파일 (publish 안 함) → dist
 - `%APPDATA%\ADMed All\scenario-cache.json` — 마지막 시나리오(오프라인 재생용)
 - `%APPDATA%\ADMed All\admed-cache\` — 받은 미디어·HLS 패키지
 
-개발 문서는 [CLAUDE.md](CLAUDE.md) 와 [docs/](docs/README.md) 에 있습니다. 의료기관 앱에서 이어받은 문서라 진료 대기현황 설명과 의료기관 버전(2.x) 이력이 남아 있습니다 — 대기현황 코드는 이 앱에서 실행되지 않습니다.
+개발 문서는 [AGENTS.md](AGENTS.md) 와 [docs/](docs/README.md) 에 있습니다. 의료기관 앱에서 이어받은 문서라 진료 대기현황 설명과 의료기관 버전(2.x) 이력이 남아 있습니다 — 대기현황 코드는 이 앱에서 실행되지 않습니다.
