@@ -1,6 +1,6 @@
 # 코드 리뷰 체크리스트
 
-> 이 문서는 reviewer 서브에이전트가 read. 사람 리뷰 시도 동일 항목.
+> 이 문서는 구현하지 않은 에이전트나 사람이 diff 를 리뷰할 때 본다. 대부분 자동 검사가 없으므로 직접 확인한다.
 
 ## 회귀 위험
 - [ ] IPC 계약 비동기화 — main(`ipcMain.handle`/`webContents.send`) ↔ `preload.js` 브리지 ↔ renderer 호출처 셋 중 하나만 바뀜
@@ -11,10 +11,13 @@
 
 ## Electron 보안
 - [ ] `webPreferences` 에 `nodeIntegration: true` / `contextIsolation: false` (메인 창 — `dialogs.js` 로컬 data: URL 모달만 예외)
+- [ ] `webSecurity: false`, 믿을 수 없는 URL 을 여는 `loadURL`/`loadFile`
 - [ ] `index.html` CSP `<meta>` 약화 (외부 origin / `unsafe-eval` 추가)
 - [ ] `app.commandLine.appendSwitch` 신규·확대 (특히 `ignore-certificate-errors` 확대)
 - [ ] renderer 에서 `require('electron')` / Node API 직접 사용 (preload 우회)
 - [ ] `cache-server.js` 의 `targetPath.startsWith(cacheRoot)` 체크 제거·우회
+- [ ] 네트워크·시나리오 값으로 만든 파일명·경로를 검증 없이 `fs` 에 전달 (`playlist.js` 의 `safeBase` 우회 포함)
+- [ ] ZIP 추출이 캐시 폴더 밖에 쓸 수 있음 (zip-slip)
 
 ## 장시간 운영 누수
 - [ ] 타이머(`imageTimer`/`retryTimer`/`onlineCheckTimer`/`clinicRotationTimer`/`weatherClockTimer` 등) 재로딩 시 중복 등록

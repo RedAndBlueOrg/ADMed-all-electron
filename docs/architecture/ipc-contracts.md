@@ -41,4 +41,4 @@
 2. `preload.js`: 해당 `exposeInMainWorld` 객체에 메서드 추가 (구독형이면 unsub 반환)
 3. renderer: `window.<api>.<method>` 호출처 / 리스너 추가
 4. 이 문서 표 갱신 + (해당 시) `docs/development/impact-map.md`
-5. `/test` 의 tester 가 3곳 일치 grep 으로 검증
+5. 채널 이름과 브리지 메서드 이름을 각각 검색해 3곳이 맞는지 확인 (자동 검사 없음)

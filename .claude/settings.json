@@ -91,20 +91,6 @@
           }
         ]
       }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/notify-test-needed.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/notify-progress-stale.sh"
-          }
-        ]
-      }
     ]
   },
   "env": {

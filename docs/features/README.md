@@ -1,6 +1,6 @@
 # features/ — 기능별 동작 스펙 인덱스
 
-> 이 폴더는 기능 구현 / 변경 / 디버깅 시 본다. planner / designer / frontend(renderer) / backend(main) 가 자주 read.
+> 이 폴더는 기능 구현 / 변경 / 디버깅 시 본다.
 
 ## leaf 들
 

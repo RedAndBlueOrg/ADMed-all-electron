@@ -1,6 +1,6 @@
 # Electron 보안 — 경계 / CSP / path 안전
 
-> 이 문서는 `webPreferences` / `preload.js` / `index.html` CSP / `app.commandLine` / `cache-server.js` / 시크릿 처리 변경 시 본다. `verifier` 서브에이전트의 검사 기준.
+> 이 문서는 `webPreferences` / `preload.js` / `index.html` CSP / `app.commandLine` / `cache-server.js` / 시크릿 처리 변경 시 본다. 리뷰할 때의 보안 기준이기도 하다.
 
 ## 1. process 경계 (절대 약화 금지)
 - 메인 `BrowserWindow` (`src/main/window.js`): `contextIsolation: true`, `nodeIntegration: false` 유지. preload 브리지 경유로만 renderer ↔ main.
